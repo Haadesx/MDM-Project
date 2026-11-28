@@ -1,0 +1,383 @@
+{
+  "artifacts": {
+    "activity.parquet": "d20122ebaae4348d8ba85a64c8aa3d30bfee7e39bcd281cefd8fc2956d05c9da",
+    "forecasts/test_arima.parquet": "eba6873fecd96a9dfb71da0705eb3707bc213885dba5cb7fec2dcf4d05b77a3d",
+    "forecasts/test_prophet.parquet": "77d95f324b19a69b955344f860e902f6c49c46e22fe771bd66cad10141619392",
+    "forecasts/test_timestral_count_only.parquet": "bb22b6e74459c086bc3e83e3bea739eefc29b5367d7ea720161c6e837503a711",
+    "forecasts/test_timestral_graph.parquet": "e46fd5790ec6a95c3a07efce1bba15c5ce4928d12de17a4967b1fb02eb10d85e",
+    "predictions.parquet": "d1f1e80b1f09fd314182452a0ff34501341229e28ba0f90311e9b9f38a3be1db",
+    "resolved_config.json": "a8726bb2027915ac313d2ffe7d2cc326b5651e120656236af827424f1f685838"
+  },
+  "checkpoint": {
+    "checkpoint": "mistralai/Timestral-209M",
+    "clip_nonnegative": true,
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "sha256": {
+      "config.json": "1764139bb6d37ee5ff543f470495c086cfa6c373f7134fc61c7e3d844538bfd8",
+      "model.safetensors": "1456effb9927e3daa8c7234f10497e3424233869245a9c72b8ecebaf7ad2b7fa"
+    },
+    "source_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+    "symmetric_averaging": true,
+    "timestral_version": "1.0.0",
+    "torch_version": "2.15.0",
+    "weights_revision": "9874d252ab0aae16f7f7c999f98f98d6ad7d8365"
+  },
+  "cohort": [
+    "AUS",
+    "AZE",
+    "BGD",
+    "BRA",
+    "CAN",
+    "CHN",
+    "DEU",
+    "EGY",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IDN",
+    "IRN",
+    "ISR",
+    "ITA",
+    "JPN",
+    "KOR",
+    "MEX",
+    "MYS",
+    "NZL",
+    "PAK",
+    "RUS",
+    "SAU",
+    "SGP",
+    "THA",
+    "TUR",
+    "TWN",
+    "UKR",
+    "USA",
+    "VNM"
+  ],
+  "configuration_sha256": "f53110d33bf016855974d681558d6e3d69f3a1ed815f51b5ed15dc053b66841b",
+  "created_at": "2026-11-28T16:54:09.732407+00:00",
+  "first_allowed_origin": "2026-10-15",
+  "heads": {
+    "arima": {
+      "file_sha256": "d9f0d7b31bd0c56017f99478e05c15c5e3e4451fc8083cfbfaf0af2a49c934f1",
+      "id": "f575a7fb68d182c3e5ccd2645a053148dd5f75f70da38bb384ecfaa7bc612a6c",
+      "provenance": {
+        "backend": {
+          "backend_kind": "real",
+          "library": "statsmodels",
+          "model_id": "arima",
+          "settings_sha256": "bd9691dfd2509b0d07b27bb1183bb2bc59656e5a2ff0724cf9b0dd4c786aeb30",
+          "version": "0.15.0"
+        },
+        "calibration_forecasts_sha256": "eece20fb3a621d002a8bc0da44cb88274cbb236003254a7be637cd6fdc48dc50",
+        "class_counts": {
+          "0": 1794,
+          "1": 3426
+        },
+        "fitting_rows": 5220,
+        "label_end": "2023-12-26",
+        "label_start": "2023-01-01",
+        "origins": [
+          "2022-12-31",
+          "2023-01-30",
+          "2023-03-01",
+          "2023-03-31",
+          "2023-04-30",
+          "2023-05-30",
+          "2023-06-29",
+          "2023-07-29",
+          "2023-08-28",
+          "2023-09-27",
+          "2023-10-27",
+          "2023-11-26"
+        ],
+        "row_hash": "1529f0c221a8dbc22b6643ce2009935ddee80896e736f487cbc31badf98f5042",
+        "years": [
+          2023
+        ]
+      }
+    },
+    "prophet": {
+      "file_sha256": "e7006d1de68c17ac5300ad40a5c5a2176ab2bc5098d19ec0684aae42f3ce6802",
+      "id": "18057ede3b45b4a113132e864d6a57b8f8f631fe7bca62d253ecad2c1ba430dd",
+      "provenance": {
+        "backend": {
+          "backend_kind": "real",
+          "library": "prophet",
+          "model_id": "prophet",
+          "settings_sha256": "77e819e50a9a362af8f2889b4d79a23fe2fe34ede1dfe6179b3993990b5400b5",
+          "version": "1.5.0"
+        },
+        "calibration_forecasts_sha256": "8df7f6733797168be112fbb708437983dd08e2a597e382d94208a7c4d59fff73",
+        "class_counts": {
+          "0": 1794,
+          "1": 3426
+        },
+        "fitting_rows": 5220,
+        "label_end": "2023-12-26",
+        "label_start": "2023-01-01",
+        "origins": [
+          "2022-12-31",
+          "2023-01-30",
+          "2023-03-01",
+          "2023-03-31",
+          "2023-04-30",
+          "2023-05-30",
+          "2023-06-29",
+          "2023-07-29",
+          "2023-08-28",
+          "2023-09-27",
+          "2023-10-27",
+          "2023-11-26"
+        ],
+        "row_hash": "725deec61f025165e73b2a6abf072ccaec0c911049f0b2061ec221c8f1b906db",
+        "years": [
+          2023
+        ]
+      }
+    },
+    "static_logistic_topology": {
+      "file_sha256": "7cfc8c8f1df7d83c7e0d2bf4a664ccc290623180fa90f180b09f5eaf595d7c0e",
+      "id": "74397c98f645f28c02891b72925a4d2caac5d7dbaebe9d30d573976bd6c482dd",
+      "provenance": {
+        "label_end": "2022-12-26",
+        "label_start": "2021-01-01",
+        "origins": [
+          "2020-12-31",
+          "2021-01-30",
+          "2021-03-01",
+          "2021-03-31",
+          "2021-04-30",
+          "2021-05-30",
+          "2021-06-29",
+          "2021-07-29",
+          "2021-08-28",
+          "2021-09-27",
+          "2021-10-27",
+          "2021-11-26",
+          "2021-12-31",
+          "2022-01-30",
+          "2022-03-01",
+          "2022-03-31",
+          "2022-04-30",
+          "2022-05-30",
+          "2022-06-29",
+          "2022-07-29",
+          "2022-08-28",
+          "2022-09-27",
+          "2022-10-27",
+          "2022-11-26"
+        ],
+        "row_hash": "b55cad1cef2ed7551c826f0ab99468a18e2748876c3a4a6149369e3b523b23e8",
+        "selected_C": 10.0,
+        "training_rows": 5220,
+        "validation_macro_ap": {
+          "0.1": 0.8586195075370693,
+          "1.0": 0.8586440403488546,
+          "10.0": 0.8586843389687636
+        },
+        "validation_rows": 5220,
+        "years": [
+          2021,
+          2022
+        ]
+      }
+    },
+    "timestral_count_only": {
+      "file_sha256": "27011f3651e97043b43663c9270a70ceaeed9ec79c9a8f4d9a4d5d4c02922149",
+      "id": "3ef9eb5348e681e8f48c3f1f247b61ba04f11831f66952009eca2269c18bcc9f",
+      "provenance": {
+        "backend": {
+          "backend_kind": "real",
+          "checkpoint": "mistralai/Timestral-209M",
+          "clip_nonnegative": true,
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "library": "timestral",
+          "model_id": "timestral_count_only",
+          "settings_sha256": "95929bf7b2c5c69e34e3137f1b8925e4a646ce32dcc36a22332dc369390e0015",
+          "sha256": {
+            "config.json": "1764139bb6d37ee5ff543f470495c086cfa6c373f7134fc61c7e3d844538bfd8",
+            "model.safetensors": "1456effb9927e3daa8c7234f10497e3424233869245a9c72b8ecebaf7ad2b7fa"
+          },
+          "source_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+          "symmetric_averaging": true,
+          "timestral_version": "1.0.0",
+          "torch_version": "2.15.0",
+          "version": "1.0.0",
+          "weights_revision": "9874d252ab0aae16f7f7c999f98f98d6ad7d8365"
+        },
+        "calibration_forecasts_sha256": "80fa846ca5cab3db543b75500c511b48677aa000fd9b57a90f93e0996a9b1a50",
+        "class_counts": {
+          "0": 1794,
+          "1": 3426
+        },
+        "fitting_rows": 5220,
+        "label_end": "2023-12-26",
+        "label_start": "2023-01-01",
+        "origins": [
+          "2022-12-31",
+          "2023-01-30",
+          "2023-03-01",
+          "2023-03-31",
+          "2023-04-30",
+          "2023-05-30",
+          "2023-06-29",
+          "2023-07-29",
+          "2023-08-28",
+          "2023-09-27",
+          "2023-10-27",
+          "2023-11-26"
+        ],
+        "row_hash": "00e4ebf32154c66080c8f22bfe2637b99d84ca51af2baae87acc2cfd550d67d8",
+        "years": [
+          2023
+        ]
+      }
+    },
+    "timestral_graph": {
+      "file_sha256": "7086b578e238f7d91f917287838325aceba6332babd516f4a036d2be396c11fd",
+      "id": "2147284f2fe50db58a7126949458acbf982e69b4c01f85f9d7a341acbcd8b89e",
+      "provenance": {
+        "backend": {
+          "backend_kind": "real",
+          "checkpoint": "mistralai/Timestral-209M",
+          "clip_nonnegative": true,
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "library": "timestral",
+          "model_id": "timestral_graph",
+          "settings_sha256": "95929bf7b2c5c69e34e3137f1b8925e4a646ce32dcc36a22332dc369390e0015",
+          "sha256": {
+            "config.json": "1764139bb6d37ee5ff543f470495c086cfa6c373f7134fc61c7e3d844538bfd8",
+            "model.safetensors": "1456effb9927e3daa8c7234f10497e3424233869245a9c72b8ecebaf7ad2b7fa"
+          },
+          "source_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+          "symmetric_averaging": true,
+          "timestral_version": "1.0.0",
+          "torch_version": "2.15.0",
+          "version": "1.0.0",
+          "weights_revision": "9874d252ab0aae16f7f7c999f98f98d6ad7d8365"
+        },
+        "calibration_forecasts_sha256": "c206a87a96ed63ea1556bf3776c05643d2a54540d4a5d2861e9ee402a5fd86ba",
+        "class_counts": {
+          "0": 1794,
+          "1": 3426
+        },
+        "fitting_rows": 5220,
+        "label_end": "2023-12-26",
+        "label_start": "2023-01-01",
+        "origins": [
+          "2022-12-31",
+          "2023-01-30",
+          "2023-03-01",
+          "2023-03-31",
+          "2023-04-30",
+          "2023-05-30",
+          "2023-06-29",
+          "2023-07-29",
+          "2023-08-28",
+          "2023-09-27",
+          "2023-10-27",
+          "2023-11-26"
+        ],
+        "row_hash": "9a060dfcf5ef91de08b81d1f40a9b037d512452aabaf86b6816639620fcfbff8",
+        "years": [
+          2023
+        ]
+      }
+    }
+  },
+  "history": {
+    "days": 119,
+    "end_exclusive": "2026-11-15",
+    "files": {
+      "coverage.csv": {
+        "bytes": 32839,
+        "sha256": "5d8865ad8eb17a70b185c3445c4fda54190904f3e6bfa517f6fda57db0318499"
+      },
+      "events.csv": {
+        "bytes": 4993589,
+        "sha256": "76089d73760db1790d75532d6b2a3542b7f456008595e38eb38ca33d8ff81cce"
+      },
+      "source.json": {
+        "bytes": 1781,
+        "sha256": "6f4ebfe5d604dc27dc7e4861bbd71e9d899ea24c0b56d4e22c64f43b1acab945"
+      }
+    },
+    "registry": {
+      "classification": "CAMEO labels reviewed before reading outcomes. Raw codes are preserved. Unlisted codes are excluded and counted.",
+      "lookup": "CAMEO.country.txt",
+      "registry_sha256": "adb6bd5cebd93f6d540a3949d5b29110d843d5cef857ccbfc1ee9d00a6d3a99b",
+      "retrieved": "2026-11-20",
+      "sha256": "e1fbc5cf51fd582cd5745263e22d57383a6882c6ea8c4418e1ddb159b568fba3",
+      "source": "https://www.gdeltproject.org/data/lookups/CAMEO.country.txt"
+    },
+    "sha256": "3cbcbdc85975f6e9783985d00b4e12629046abb356004bceb8f36331d5f243e5",
+    "source": {
+      "coverage": "coverage.csv",
+      "dataset": "GDELT 2.0 Events",
+      "end_exclusive": "2026-11-15",
+      "extracted_at_utc": "2026-11-28T16:45:58Z",
+      "extraction_scope": "SELECT\n  CAST(GLOBALEVENTID AS STRING) AS GlobalEventID,\n  CAST(SQLDATE AS STRING) AS SQLDATE,\n  CAST(DATEADDED AS STRING) AS DATEADDED,\n  Actor1CountryCode, Actor2CountryCode, EventCode\nFROM `gdelt-bq.gdeltv2.events`\nWHERE DATEADDED >= 20260619000000\n  AND DATEADDED < 20261115000000\n  AND EventCode = '061'\nLocal partition by UTC DATEADDED in [2026-07-19, 2026-11-15).",
+      "files": [
+        {
+          "delimiter": ",",
+          "path": "events.csv",
+          "sha256": "76089d73760db1790d75532d6b2a3542b7f456008595e38eb38ca33d8ff81cce"
+        }
+      ],
+      "job_receipt": {
+        "billing_account_linked": false,
+        "bytes_billed_display": "29.08 GB",
+        "bytes_processed_display": "29.08 GB",
+        "csv_sha256": "2cf242221e3e99b394e16dfb4747098cef4ea0fa376dac5652b9f4b2128db4a2",
+        "end_exclusive": "2026-11-15",
+        "estimated_scan_display": "29.08 GB",
+        "finished_at_utc": "2026-11-28T16:45:58Z",
+        "job_id": "mdmproject-515318:US.job_6Gy5SrrEBzKEKlIl9RgvNjycPkKn",
+        "origin": "2026-10-15",
+        "query": "SELECT\n  CAST(GLOBALEVENTID AS STRING) AS GlobalEventID,\n  CAST(SQLDATE AS STRING) AS SQLDATE,\n  CAST(DATEADDED AS STRING) AS DATEADDED,\n  Actor1CountryCode, Actor2CountryCode, EventCode\nFROM `gdelt-bq.gdeltv2.events`\nWHERE DATEADDED >= 20260619000000\n  AND DATEADDED < 20261115000000\n  AND EventCode = '061'",
+        "result_rows": 138083,
+        "sandbox": true,
+        "start": "2026-06-19",
+        "started_at_utc": "2026-11-28T16:45:56Z",
+        "status": "Query completed"
+      },
+      "snapshot": "bigquery:mdmproject-515318:US.job_6Gy5SrrEBzKEKlIl9RgvNjycPkKn",
+      "start": "2026-07-19",
+      "synthetic": false
+    },
+    "start": "2026-07-19"
+  },
+  "labels": {
+    "days": 30,
+    "end_exclusive": "2026-12-15",
+    "start": "2026-11-15"
+  },
+  "mode": "post_release_forecast",
+  "models": [
+    "persistence_binary",
+    "recent_count30",
+    "jaccard",
+    "common_neighbors",
+    "preferential_attachment",
+    "static_logistic_topology",
+    "arima",
+    "prophet",
+    "timestral_count_only",
+    "timestral_graph"
+  ],
+  "origin": "2026-11-14",
+  "pair_count": 435,
+  "published": {
+    "base_config_sha256": "d1dba68f782e8f0cf883b1a6c951d8d6d4fb63940c9d81cfff8fb3a2751d2890",
+    "candidate_count": 435,
+    "cohort_sha256": "df70def4c173aef833a14ed1469e1ed457a96c42aacf96e4968b920b3cd58d2c",
+    "manifest_sha256": "2bcd2c23bb29bb35fe7769f68d0aefd7f3679bf38e3cbff5dc752efe9caea0ca"
+  },
+  "row_count": 4350,
+  "run_id": "mdm-post-pilot-20261114",
+  "schema_version": "1.0.0"
+}
