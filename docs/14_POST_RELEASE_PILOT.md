@@ -1,5 +1,7 @@
 # Post-release Timestral pilot
 
+[Submission PDF with the pilot as Appendix C](../output/pdf/cooperalink-submission-with-post-release-pilot.pdf)
+
 The first post-release window targets October 16 through November 14, 2026, inclusive in UTC. The frozen checkpoint was publicly available on October 15. The pilot uses the same 30 countries, 435 country pairs, predictions from ten models, and frozen fitted heads from the accepted 2020–2024 study. Forecasts use only the 119-day certified history ending October 15. [Mistral release](https://mistral.ai/news/timestral/) · [Pinned Timestral-209M revision](https://huggingface.co/mistralai/Timestral-209M/tree/9874d252ab0aae16f7f7c999f98f98d6ad7d8365)
 
 Forecasts were generated on November 28, after the first window closed. The runner saved 4,350 predictions, then joined the separately certified target records. This makes the first window a retrospective post-release pilot. It scored every candidate pair. Of these, 258 were positive and 253 were active in the previous 30 days.
