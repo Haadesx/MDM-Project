@@ -1,0 +1,17 @@
+{
+  "billing_account_linked": false,
+  "bytes_billed_display": "29.08 GB",
+  "bytes_processed_display": "29.08 GB",
+  "csv_sha256": "2cf242221e3e99b394e16dfb4747098cef4ea0fa376dac5652b9f4b2128db4a2",
+  "end_exclusive": "2026-11-15",
+  "estimated_scan_display": "29.08 GB",
+  "finished_at_utc": "2026-11-28T16:45:58Z",
+  "job_id": "mdmproject-515318:US.job_6Gy5SrrEBzKEKlIl9RgvNjycPkKn",
+  "origin": "2026-10-15",
+  "query": "SELECT\n  CAST(GLOBALEVENTID AS STRING) AS GlobalEventID,\n  CAST(SQLDATE AS STRING) AS SQLDATE,\n  CAST(DATEADDED AS STRING) AS DATEADDED,\n  Actor1CountryCode, Actor2CountryCode, EventCode\nFROM `gdelt-bq.gdeltv2.events`\nWHERE DATEADDED >= 20260619000000\n  AND DATEADDED < 20261115000000\n  AND EventCode = '061'",
+  "result_rows": 138083,
+  "sandbox": true,
+  "start": "2026-06-19",
+  "started_at_utc": "2026-11-28T16:45:56Z",
+  "status": "Query completed"
+}

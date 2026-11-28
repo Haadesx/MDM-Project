@@ -1,0 +1,99 @@
+{
+  "artifacts": {
+    "conditional_slices.csv": "db33c75b81376186d359ed2f96efd774cc354b96d2028e12cfbfcd93ed763109",
+    "labels.parquet": "bb657230c933868b59bcd83c1f5a518d5d9d062c156710ae367e8da01719ad86",
+    "metrics_by_origin.csv": "b7181f1959412d44852d26c76ff79629c976561adf320c8f2630c665e2722797",
+    "metrics_summary.csv": "68881548a0af30679616465d0ec9213253a326152af29cf0b4df8d9ca28b8dab",
+    "origin_activity.csv": "0eeeb35524689e596d604b292c876b9569a8d370a93b7229e7d9af47ac27e396",
+    "paired_comparisons.csv": "1ce9769078565be326415d0d72203473fcb969918efa24ed22146fbf3989b098"
+  },
+  "counts": {
+    "active_count": 253,
+    "candidate_count": 435,
+    "models": 10,
+    "negative_count": 177,
+    "positive_count": 258,
+    "row_count": 4350
+  },
+  "created_at": "2026-11-28T16:55:41.639481+00:00",
+  "forecast": {
+    "activity_sha256": "6cfd8a784c6487d37489d9e4df384742e2d2a3d15eb56412ca6dfb3c6880c765",
+    "artifacts": {
+      "activity.parquet": "6cfd8a784c6487d37489d9e4df384742e2d2a3d15eb56412ca6dfb3c6880c765",
+      "forecasts/test_arima.parquet": "f2eb1946dc63e83fbe92e795be9722ba66c10faa5274daa0ee1cb85affad5c86",
+      "forecasts/test_prophet.parquet": "8ba47d80a135ee15706401a0c2d7c197b15f65c6a8d24aee0b03af6717bf1947",
+      "forecasts/test_timestral_count_only.parquet": "8c887f111781a8d2d42e63f35a55c01d7fcfb0a40451e1ad3ddc2a160ee66349",
+      "forecasts/test_timestral_graph.parquet": "3911cc51919abfc4ba59e68db7f20798e2b3cdf845a1996769d0e6cf14e2ceec",
+      "predictions.parquet": "b20142740f8a8abc6d32101f387b99f46a5b18d9b2a7797bf195cae7c75f8355",
+      "resolved_config.json": "8236e4aad655239284446587411e6152009da1ebc8079ecc4c0e42858569c6f3"
+    },
+    "predictions_sha256": "b20142740f8a8abc6d32101f387b99f46a5b18d9b2a7797bf195cae7c75f8355"
+  },
+  "forecast_receipt_sha256": "d32b97e1971b8483ea5acfc9dee8a54d10ad9f9bf785ada977e7596941100c0e",
+  "labels": {
+    "days": 30,
+    "end_exclusive": "2026-11-15",
+    "files": {
+      "coverage.csv": {
+        "bytes": 8404,
+        "sha256": "153884adc5ba10e37210cec30efb4f4ea0395fc80346c4b1f58315eeff9f3dfd"
+      },
+      "events.csv": {
+        "bytes": 1232058,
+        "sha256": "c869faf1282625cd1bc7aaa568928bad83d7e63e069ee40f59c13e998fc56b61"
+      },
+      "source.json": {
+        "bytes": 1781,
+        "sha256": "fc16e3f6ab4ce7faa5e559690d30dd6fdb00cd7f7f75a15375b838b49afbcb13"
+      }
+    },
+    "registry": {
+      "classification": "CAMEO labels reviewed before reading outcomes. Raw codes are preserved. Unlisted codes are excluded and counted.",
+      "lookup": "CAMEO.country.txt",
+      "registry_sha256": "adb6bd5cebd93f6d540a3949d5b29110d843d5cef857ccbfc1ee9d00a6d3a99b",
+      "retrieved": "2026-11-20",
+      "sha256": "e1fbc5cf51fd582cd5745263e22d57383a6882c6ea8c4418e1ddb159b568fba3",
+      "source": "https://www.gdeltproject.org/data/lookups/CAMEO.country.txt"
+    },
+    "sha256": "33570bb0f5d68e757cf01860644d30b2cf9faeac70af15214edc5d20496d7282",
+    "source": {
+      "coverage": "coverage.csv",
+      "dataset": "GDELT 2.0 Events",
+      "end_exclusive": "2026-11-15",
+      "extracted_at_utc": "2026-11-28T16:45:58Z",
+      "extraction_scope": "SELECT\n  CAST(GLOBALEVENTID AS STRING) AS GlobalEventID,\n  CAST(SQLDATE AS STRING) AS SQLDATE,\n  CAST(DATEADDED AS STRING) AS DATEADDED,\n  Actor1CountryCode, Actor2CountryCode, EventCode\nFROM `gdelt-bq.gdeltv2.events`\nWHERE DATEADDED >= 20260619000000\n  AND DATEADDED < 20261115000000\n  AND EventCode = '061'\nLocal partition by UTC DATEADDED in [2026-10-16, 2026-11-15).",
+      "files": [
+        {
+          "delimiter": ",",
+          "path": "events.csv",
+          "sha256": "c869faf1282625cd1bc7aaa568928bad83d7e63e069ee40f59c13e998fc56b61"
+        }
+      ],
+      "job_receipt": {
+        "billing_account_linked": false,
+        "bytes_billed_display": "29.08 GB",
+        "bytes_processed_display": "29.08 GB",
+        "csv_sha256": "2cf242221e3e99b394e16dfb4747098cef4ea0fa376dac5652b9f4b2128db4a2",
+        "end_exclusive": "2026-11-15",
+        "estimated_scan_display": "29.08 GB",
+        "finished_at_utc": "2026-11-28T16:45:58Z",
+        "job_id": "mdmproject-515318:US.job_6Gy5SrrEBzKEKlIl9RgvNjycPkKn",
+        "origin": "2026-10-15",
+        "query": "SELECT\n  CAST(GLOBALEVENTID AS STRING) AS GlobalEventID,\n  CAST(SQLDATE AS STRING) AS SQLDATE,\n  CAST(DATEADDED AS STRING) AS DATEADDED,\n  Actor1CountryCode, Actor2CountryCode, EventCode\nFROM `gdelt-bq.gdeltv2.events`\nWHERE DATEADDED >= 20260619000000\n  AND DATEADDED < 20261115000000\n  AND EventCode = '061'",
+        "result_rows": 138083,
+        "sandbox": true,
+        "start": "2026-06-19",
+        "started_at_utc": "2026-11-28T16:45:56Z",
+        "status": "Query completed"
+      },
+      "snapshot": "bigquery:mdmproject-515318:US.job_6Gy5SrrEBzKEKlIl9RgvNjycPkKn",
+      "start": "2026-10-16",
+      "synthetic": false
+    },
+    "start": "2026-10-16"
+  },
+  "mode": "post_release_evaluation",
+  "origin": "2026-10-15",
+  "run_id": "mdm-post-pilot-20261015",
+  "schema_version": "1.0.0"
+}
