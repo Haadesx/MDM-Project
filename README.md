@@ -1,48 +1,55 @@
-# Cooperalink: Codex implementation kit
+# Cooperalink
 
 **Forecasting International Economic Cooperation Links in Temporal Event Networks Using GDELT and Timestral**
 
 Prepared for the attached Rutgers proposal and the TA's November 11 feedback. Version 1.0, November 20, 2026. `Cooperalink` is a working repository name; retain the proposal's title and authors in the academic report.
 
-## Implementation status
+Cooperalink forecasts which country pairs will have at least one newly recorded GDELT economic-cooperation event in the next 30 days. Engineering, demo, and research are complete. [Acceptance evidence](docs/12_ACCEPTANCE.md) · [Verification history](PROGRESS.md)
 
-The project includes a local forecasting pipeline, a locked environment, verified model adapters, and two offline demonstrations. The fixed GDELT experiment requires a certified local GDELT 2.0 Events export covering 2020–2024. See [PROGRESS.md](PROGRESS.md) for the executed checks and completed research run.
-
-Open the [full interactive research report](outputs/research_top30_presentation/report.html) in a browser. Its Plotly figures are embedded in the HTML. Rebuild the presentation from the accepted run with:
-
-```bash
-uv run --no-project --with plotly==7.1.0 -- python scripts/render_research_report.py
-```
-
-For a readable ten-page overview, open [`cooperalink_blueprint.pdf`](cooperalink_blueprint.pdf). The detailed documents and machine-readable configuration below govern implementation.
-
-The research question is: **within a fixed cohort of countries, which unordered pairs will have at least one newly recorded GDELT economic-cooperation event during the next 30 days?** The package preserves GDELT 2.0, exact CAMEO `061`, 2020–2024, 90-day model inputs, Timestral-209M, graph features, logistic mapping, the proposed baselines, and non-overlapping 30-day evaluations. It resolves the TA's missing definitions and adds the required persistence baseline.
-
-## Team review
+## Report and data links
 
 - [Final PDF report](output/pdf/cooperalink-research-report.pdf)
-- [Full interactive HTML report](outputs/research_top30_presentation/report.html?raw=true). Download and open it locally to use the charts offline.
+- [Full interactive HTML report](outputs/research_top30_presentation/report.html?raw=true). Download and open it locally to use the embedded Plotly charts offline.
+- [Project blueprint](cooperalink_blueprint.pdf) for the original study design.
 - [Final metrics summary](outputs/research_top30_final/metrics_summary.csv) and [paired comparisons](outputs/research_top30_final/paired_comparisons.csv)
 - [Run manifest](outputs/research_top30_final/run_manifest.json) and [independent verification](outputs/verification/research-final-check.json)
 - [Certified data export and coverage records](data/input/)
 
-The source is the [GDELT Project](https://www.gdeltproject.org/), GDELT 2.0 Events. The bundled 2020–2024 CSV is the exact CAMEO 061 query result, with its checksum and receipt recorded in [source.json](data/input/source.json). [GDELT redistribution terms](https://www.gdeltproject.org/about.html)
+## Headline result
 
-The proposal in `references/` is the public copy with author contact addresses removed. The final research report retains the authorship and references.
+The fixed experiment uses the certified GDELT 2.0 export for 2020–2024, exact CAMEO code `061`, and a cohort of 30 countries selected using 2020 data. Ten models scored all 435 pairs in each of 12 non-overlapping 30-day test windows in 2024.
 
-## Setup and offline demonstrations
+| Model | Macro AP |
+| --- | --- |
+| ARIMA | 0.911 |
+| Timestral-209M, count-only inputs | 0.848 |
+| Timestral-209M, count plus graph features | 0.828 |
+| Binary interaction persistence (mandatory baseline) | 0.761 |
+
+ARIMA led the ten models. Graph-enhanced Timestral beat binary persistence and trailed count-only Timestral in every test window. [Per-origin metrics](outputs/research_top30_final/metrics_by_origin.csv) · [Paired comparisons](outputs/research_top30_final/paired_comparisons.csv)
+
+## Quickstart
 
 These commands were verified with Python 3.12 on Apple silicon macOS. Other platforms, including CUDA, are untested.
 
 ```bash
 uv sync --locked --python 3.12 --extra test
+uv run --no-sync python -m pytest -q
 uv run --no-sync cooperalink demo --config config/demo.json --output outputs/demo_local
 uv run --no-sync cooperalink demo --config config/demo.json --multiyear --output outputs/demo_multiyear_local
-uv run --no-sync python scripts/smoke_models.py
-uv run --no-sync python -m pytest -q
 ```
 
-The one-origin demo exercises the hand fixture on six pairs. The multi-year demo exercises time-isolated topology fitting and an explicitly synthetic forecast mapper. Their reports are `outputs/demo/report.html` and `outputs/demo_multiyear/report.html`. The genuine smoke command uses the cached, pinned checkpoint on small inputs.
+Open `outputs/demo_local/report.html` or `outputs/demo_multiyear_local/report.html` to see the generated reports. The adjacent `completion.json` records the status of each run. [Published single-origin demo](outputs/demo/report.html) · [Published multi-year demo](outputs/demo_multiyear/report.html)
+
+The one-origin demo exercises the hand fixture on six pairs. The multi-year demo exercises time-isolated topology fitting and a synthetic forecast mapper.
+
+For the model smoke test, cache the pinned checkpoint using the [model and hardware instructions](docs/10_RUNBOOK.md#model-and-hardware-prerequisites), then run the script on its bundled small inputs.
+
+```bash
+uv run --no-sync python scripts/smoke_models.py
+```
+
+GitHub Actions runs the locked install, test suite, and both offline demos on pull requests and pushes to `main`. [CI workflow](.github/workflows/ci.yml)
 
 ## Run the fixed experiment
 
@@ -57,6 +64,16 @@ uv run --no-sync cooperalink report --run-id research_top30_rerun
 ```
 
 The run directory records completion, provenance, reports, and forecast checkpoints. Use the same directory to resume compatible work after interruption. Use a separate output directory for changed inputs or code. The BigQuery adapter uses existing access for dry runs only.
+
+The source is the [GDELT Project](https://www.gdeltproject.org/), GDELT 2.0 Events. The bundled 2020–2024 CSV is the exact CAMEO 061 query result, with its checksum and receipt recorded in [source.json](data/input/source.json). [GDELT redistribution terms](https://www.gdeltproject.org/about.html)
+
+The proposal in `references/` is the public copy with author contact addresses removed. The final research report retains the authorship and references.
+
+Rebuild the interactive report from the accepted artifacts.
+
+```bash
+uv run --no-project --with plotly==7.1.0 -- python scripts/render_research_report.py
+```
 
 ## Read order and ownership of decisions
 

@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests and offline demos
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      UV_PYTHON: "3.12"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.9"
+
+      - name: Sync locked test environment
+        run: uv sync --locked --python 3.12 --extra test
+
+      - name: Run test suite
+        run: uv run --no-sync python -m pytest -q
+
+      - name: Run offline demo
+        run: uv run --no-sync cooperalink demo --config config/demo.json --output "$RUNNER_TEMP/cooperalink-demo"
+
+      - name: Run offline multi-year demo
+        run: uv run --no-sync cooperalink demo --config config/demo.json --multiyear --output "$RUNNER_TEMP/cooperalink-demo-multiyear"
+
+      - name: Verify demo completion records
+        run: |
+          uv run --no-sync python - <<'PY'
+          import json, os, pathlib
+          expected = {"cooperalink-demo": 1, "cooperalink-demo-multiyear": 12}
+          for name, origins in expected.items():
+              path = pathlib.Path(os.environ["RUNNER_TEMP"]) / name / "completion.json"
+              record = json.loads(path.read_text())
+              assert record["demo_complete"] is True, path
+              assert record["research_complete"] is False, path
+              assert record["completed_test_origins"] == origins, (path, record["completed_test_origins"])
+              print(path, record["completed_test_origins"], "origins")
+          PY
