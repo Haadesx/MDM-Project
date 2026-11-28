@@ -12,6 +12,18 @@ uv run --no-sync python scripts/verify_application.py
 
 Core modules import without model initialization. Run genuine smoke checks with the official cached checkpoint supplied at the pinned snapshot.
 
+## Rebuild the research PDF
+
+From the repository root, install the pinned Playwright headless Chromium build and render a local PDF from the published research run.
+
+```bash
+uv run --no-project --python 3.12 --with playwright==1.61.0 -- playwright install --only-shell chromium
+uv run --no-project --python 3.12 --with playwright==1.61.0 --with plotly==7.1.0 -- \
+  python scripts/render_research_report.py --pdf output/pdf/cooperalink-research-report-local.pdf
+```
+
+The renderer verifies the accepted run artifact hashes, rebuilds the figures and tables, and prints them to US Letter. Dependency and browser setup require a connection on the first run. The rendering step uses local artifacts after setup. The published [submission PDF](../output/pdf/cooperalink-research-report.pdf) is available as a reference edition.
+
 ## Required CLI surface
 
 | Command | Required behavior |

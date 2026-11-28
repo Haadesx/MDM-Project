@@ -106,14 +106,14 @@ pre { overflow: auto; margin: 17px 0 5px; padding: 17px 20px; border-radius: 9px
 .reference { font-size: .91rem; }
 footer { border-top: 1px solid var(--rule); background: #eaf0f2; color: var(--secondary); }
 footer div { display: flex; flex-wrap: wrap; gap: 13px 28px; max-width: 1240px; margin: auto; padding: 21px 48px; font-size: .81rem; }
-@media (max-width: 940px) {
+@media screen and (max-width: 940px) {
   .cover-inner, .report-content, .report-nav div, footer div { padding-left: 29px; padding-right: 29px; }
   .cover-content { gap: 26px; padding-block: 55px; }
   .result-panel { padding: 20px 18px 16px; }
   .panel-heading { font-size: .72rem; }
   .matrix-row { grid-template-columns: 7.35rem minmax(0, 1fr); }
 }
-@media (max-width: 735px) {
+@media screen and (max-width: 735px) {
   .cover-inner, .report-content, .report-nav div, footer div { padding-left: 19px; padding-right: 19px; }
   .cover-content { grid-template-columns: 1fr; padding-block: 38px 26px; }
   .report-section { padding-block: 29px; }
@@ -121,7 +121,7 @@ footer div { display: flex; flex-wrap: wrap; gap: 13px 28px; max-width: 1240px; 
   .viz-heading, .viz figcaption { margin-inline: 5px; }
   .timeline ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 450px) {
+@media screen and (max-width: 450px) {
   h1 { font-size: 2.8rem; }
   .study-scope { gap: 11px; }
   .study-scope div { display: grid; align-content: start; }
@@ -132,10 +132,56 @@ footer div { display: flex; flex-wrap: wrap; gap: 13px 28px; max-width: 1240px; 
   .cell { height: 13px; }
 }
 @media print {
-  .cover { background: white; color: black; }
-  .cover-content { display: block; padding-block: 25px; }
-  .mast, .eyebrow, .title-subline, .byline, .framing, .study-scope dt, .study-scope dd { color: #142632; }
-  .result-panel, .report-nav, footer { display: none; }
-  .report-section { padding-block: 18px; }
-  .viz { break-inside: avoid; }
+  body { background: white; color: #142632; font-size: 10.5pt; line-height: 1.5; }
+  .skip, .report-nav, .result-panel, footer { display: none !important; }
+  .cover { background: white !important; color: #142632; }
+  .cover-inner, .report-content { max-width: none; padding: 0; }
+  .cover-content { display: block; padding-block: 0 16px; }
+  .mast { padding-block: 0 10px; border-bottom-color: var(--rule); color: var(--secondary); }
+  .mast span:first-child, .eyebrow, .title-subline, .byline, .framing,
+  .study-scope dt, .study-scope dd { color: #142632; }
+  .eyebrow { margin-bottom: 6px; }
+  h1 { font-size: 2.35rem; line-height: 1.08; letter-spacing: -.04em; }
+  .title-subline { margin-top: 8px; font-size: 1rem; }
+  .byline { margin: 10px 0 4px; }
+  .study-scope { gap: 14px; padding-bottom: 0; }
+  .study-scope div { padding-top: 6px; }
+  .study-scope dd { font-size: 1.1rem; }
+  .report-section { padding-block: 12px; }
+  .report-section h2 { font-size: 1.75rem; margin-bottom: 10px; break-after: avoid; }
+  p { orphans: 2; widows: 2; }
+  #abstract > p { font-size: 1.05rem; }
+  a { color: #0b5f5a; }
+  .viz { margin-block: 12px; padding: 12px 12px 10px; border-radius: 8px; break-inside: avoid; }
+  .viz-heading h3 { font-size: 1.25rem; }
+  .viz figcaption { font-size: .78rem; }
+  .timeline ol { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-block: 12px; }
+  .timeline li span { font-size: 1.35rem; }
+  .timeline li p { font-size: .76rem; }
+  .deferred-table { margin: 8px 0; }
+  .deferred-table summary {
+    display: block; list-style: none; padding: 0 0 5px; border: 0; background: none;
+    font-size: .86rem; color: var(--secondary); break-after: avoid;
+  }
+  .deferred-table summary::-webkit-details-marker { display: none; }
+  .deferred-table summary span { font-weight: 500; }
+  .table-wrap {
+    overflow: visible; border-radius: 6px; margin: 6px 0 10px;
+  }
+  table { width: 100%; min-width: 0; font-size: 8.2pt; line-height: 1.35; }
+  th, td { padding: 3px 6px; }
+  #results table { font-size: 7.5pt; }
+  #results :is(th, td) { padding-inline: 3px; }
+  #results thead th:nth-child(n+4):nth-child(-n+6),
+  #results tbody td { white-space: nowrap; }
+  #data-and-coverage .deferred-table:first-of-type :is(th, td) { padding-block: 2px; }
+  thead { display: table-header-group; }
+  thead th { white-space: normal; }
+  th { overflow-wrap: anywhere; }
+  tbody tr { break-inside: avoid; }
+  pre {
+    white-space: pre-wrap; overflow: visible; overflow-wrap: anywhere; background: #f2f5f6;
+    color: #142632; border: 1px solid var(--rule); font-size: .72rem;
+  }
+  .reference { font-size: .86rem; }
 }
