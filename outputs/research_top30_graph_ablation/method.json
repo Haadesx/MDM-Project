@@ -1,0 +1,19 @@
+{
+  "exploratory": true,
+  "fit_years": [
+    2021,
+    2022
+  ],
+  "input_sha256": {
+    "candidate_pairs.parquet": "1c84a1e9f923827adf64de5587b9773d8a56535aa6654cee52aec13293a6f868",
+    "daily_counts.parquet": "937c71fd5012f0fe2aacff1c7afcbce944dc600501bdc401786c2e9de547710d",
+    "daily_graph_features.parquet": "feda735d0ffa2cd7c052ca461b212c71a23c5d10af82f478fa7825ea73cdf33e",
+    "labels.parquet": "5fa8121ef574c1a58edb9fb51024b0d44ef52afde87d69abdcbed2562f6324e9",
+    "origins.csv": "8cfc627ab3956c165fec91e905bb878d83ccb50db8e84d0d214c4423f026ea4e"
+  },
+  "logistic_c": 1,
+  "script_sha256": "50688a654366e2500aed004011b89f2e4ac92c8e67331028c55b53e3c3eaec87",
+  "sklearn": "1.9.1",
+  "source_run": "research_top30_final",
+  "test_year": 2024
+}
