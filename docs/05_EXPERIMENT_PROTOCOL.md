@@ -200,6 +200,34 @@ Before a full expensive run, estimate costs from a bounded pilot. Cache determin
 
 Required final evidence includes the frozen cohort and allowlist, event filtering and coverage counts, origin schedule, model/adapter versions and configuration hashes, per-pair predictions and statuses, per-window metrics and supports, macro comparison, test log, reproducibility instructions, and limitations. No real-data score may be copied from fixtures or inferred from a model name.
 
+## 11. Follow-up comparisons
+
+### Controlled graph ablation
+
+This exploratory analysis reuses the published 435-pair cohort and 12 held-out 2024 windows. Both logistic models use a standard scaler and fixed L2 regularization (`C=1`). The history model uses `log1p` event counts over the last 30 and 90 days and days since the last recorded event, capped at 90. The graph model adds the five published topology features at the cutoff. Both fit on 2021–2022 labels and use identical candidates, horizons, and score metrics. Report paired average precision for the full panel and the two last-30-day activity strata, with support counts for each window.
+
+| 2024 evaluation slice | History-only AP | History + graph AP | Change | Improved windows |
+| --- | ---: | ---: | ---: | ---: |
+| All pairs | 0.9096 | 0.9152 | +0.0056 | 11 of 12 |
+| Active in prior 30 days | 0.9524 | 0.9541 | +0.0017 | 9 of 12 |
+| Inactive in prior 30 days | 0.5693 | 0.6086 | +0.0393 | 11 of 12 |
+
+From the locked environment, regenerate the comparison in a fresh directory.
+
+```bash
+uv run --no-sync python scripts/run_graph_ablation.py --output outputs/research_top30_graph_ablation_local
+```
+
+[Summary](../outputs/research_top30_graph_ablation/summary.csv) · [Paired window results and support](../outputs/research_top30_graph_ablation/paired_by_origin.csv) · [Input fingerprints and method](../outputs/research_top30_graph_ablation/method.json)
+
+The design was chosen after the 2024 benchmark was published. Treat the paired differences as exploratory evidence from these windows. Reserve a new period for confirmation.
+
+### Post-release holdout
+
+Mistral released Timestral on October 15, 2026. By November 28, 2026, only one full non-overlapping 30-day window could have matured since release. The fixed benchmark remains the retrospective reference. [Mistral release](https://mistral.ai/news/timestral/)
+
+For a prospective holdout, publish the schedule and freeze the cohort, model revisions, probability heads, and comparison metrics before its first target day. Timestamp and hash each cutoff's prediction panel before accessing any records from its target window. Require certified coverage for the 119-day history and 30-day target at each cutoff. Evaluate 12 non-overlapping windows with the same candidate panel and report paired differences and support. Store this follow-up under a separate run identity.
+
 ## Sources
 
 - Original project proposal: [`references/original_proposal.pdf`](../references/original_proposal.pdf), especially Sections 3.1-3.3. The attached TA feedback requires a link definition, candidate pairs, negative handling, and a last-30-day persistence baseline.
