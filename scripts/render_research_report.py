@@ -1,4 +1,4 @@
-"""Render the full accepted Cooperalink report with self-contained Plotly charts."""
+"""Render the accepted Cooperalink report with self-contained charts, optionally as a PDF."""
 
 import argparse
 import os
@@ -9,6 +9,7 @@ from datetime import date, timedelta
 from html import escape
 from math import floor
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from plotly.io import to_html
 from plotly.offline import get_plotlyjs
@@ -241,6 +242,15 @@ def render_report(run, destination):
         items.insert(position, items.pop(next(i for i, block in enumerate(items) if block[0] == "figure")))
     sections["Results"].insert(0, ("plotly", "ranking"))
     sections["Prior activity strata"].insert(0, ("plotly", "strata"))
+    if run.resolve() == RUN.resolve():
+        commands = "\n".join((
+            "uv run --no-sync cooperalink run --config config/research.json \\",
+            "  --input data/input --output outputs/research_top30_rerun",
+            "uv run --no-sync cooperalink resume --run-id research_top30_rerun",
+            "uv run --no-sync cooperalink report --run-id research_top30_rerun",
+        ))
+        sections["Reproducibility"] = [("code", commands) if block[0] == "code" else block
+                                       for block in sections["Reproducibility"]]
     article = []
     for title in ORDER:
         content = "".join(chart_block(block[1], charts) if block[0] == "plotly" else render_block(block, charts)
@@ -263,12 +273,104 @@ def render_report(run, destination):
         path.write_text(html, encoding="utf-8")
 
 
+def render_pdf(run, destination):
+    """Render the accepted run to a print-ready PDF through the existing HTML view."""
+    run = Path(run)
+    destination = Path(destination)
+    if destination.resolve().is_relative_to(run.resolve()):
+        raise ValueError("Store the PDF presentation outside the accepted run directory.")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=destination.parent, prefix=".report-", suffix=".html",
+                            delete=False) as stream:
+        source = Path(stream.name)
+    try:
+        render_report(run, source)
+        _html_to_pdf(source, destination)
+    finally:
+        source.unlink(missing_ok=True)
+
+
+CHARTS_READY = """() => {
+    const plots = [...document.querySelectorAll('.plotly-graph-div')];
+    return plots.length === 6 && plots.every(plot => {
+        const svg = plot.querySelector('svg.main-svg');
+        return svg !== null && svg.getBoundingClientRect().width > 0;
+    });
+}"""
+
+PREPARE_PRINT = """async () => {
+    for (const details of document.querySelectorAll('details')) details.open = true;
+    await document.fonts.ready;
+    const plots = [...document.querySelectorAll('.plotly-graph-div')];
+    await Promise.all(plots.map(plot => {
+        const layout = {height: Math.round(plot.clientHeight * 0.86)};
+        if (plot.id === 'chart-paired') {
+            layout.height = plot.clientHeight;
+            layout['margin.b'] = 88;
+            layout['legend.y'] = -0.4;
+        }
+        return window.Plotly.relayout(plot, layout);
+    }));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+}"""
+
+
+def _html_to_pdf(source, destination):
+    try:
+        from playwright.sync_api import sync_playwright
+    except ModuleNotFoundError as error:
+        raise RuntimeError("PDF output requires the pinned Playwright package.") from error
+    footer = (
+        '<table style="width:100%;border:0;font-family:Arial,sans-serif;font-size:8px;'
+        'color:#49606b;"><tr>'
+        '<td style="text-align:left;">Cooperalink · Research report</td>'
+        '<td style="text-align:right;"><span class="pageNumber"></span> / '
+        '<span class="totalPages"></span></td>'
+        '</tr></table>'
+    )
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        try:
+            # Match the Letter page's printable width so Plotly lays out once, for print.
+            page = browser.new_page(viewport={"width": 720, "height": 1000})
+            page.set_default_timeout(60_000)
+            page.emulate_media(media="print")
+            page.goto(source.resolve().as_uri(), wait_until="load")
+            page.wait_for_function(CHARTS_READY)
+            page.evaluate(PREPARE_PRINT)
+            page.wait_for_function(CHARTS_READY)
+            with atomic_path(destination) as output:
+                page.pdf(
+                    path=str(output),
+                    format="Letter",
+                    print_background=True,
+                    tagged=True,
+                    outline=True,
+                    display_header_footer=True,
+                    header_template="<span></span>",
+                    footer_template=footer,
+                    margin={"top": "0.5in", "bottom": "0.65in",
+                            "left": "0.5in", "right": "0.5in"},
+                )
+                if output.stat().st_size == 0:
+                    raise RuntimeError("Playwright produced an empty PDF.")
+        finally:
+            browser.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=PRESENTATION)
+    formats = parser.add_mutually_exclusive_group()
+    formats.add_argument("--output", type=Path, default=PRESENTATION)
+    formats.add_argument("--pdf", type=Path,
+                         help="Render a print-ready PDF to this path instead of the HTML view.")
     args = parser.parse_args()
-    render_report(RUN, args.output)
-    print(args.output.resolve())
+    if args.pdf:
+        render_pdf(RUN, args.pdf)
+        print(args.pdf.resolve())
+    else:
+        render_report(RUN, args.output)
+        print(args.output.resolve())
 
 
 if __name__ == "__main__":
