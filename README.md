@@ -19,14 +19,14 @@ Cooperalink forecasts which country pairs will have at least one newly recorded 
 
 The fixed experiment uses the certified GDELT 2.0 export for 2020–2024, exact CAMEO code `061`, and a cohort of 30 countries selected using 2020 data. Ten models scored all 435 pairs in each of 12 non-overlapping 30-day test windows in 2024.
 
-| Model | Macro AP |
-| --- | --- |
-| ARIMA | 0.911 |
-| Timestral-209M, count-only inputs | 0.848 |
-| Timestral-209M, count plus graph features | 0.828 |
-| Binary interaction persistence (mandatory baseline) | 0.761 |
+| Model | Macro AP (primary) | Macro ROC-AUC |
+| --- | --- | --- |
+| ARIMA | 0.911 | 0.841 |
+| Timestral-209M, count-only inputs | 0.848 | 0.749 |
+| Timestral-209M, count plus graph features | 0.828 | 0.691 |
+| Binary interaction persistence (mandatory baseline) | 0.761 | 0.710 |
 
-ARIMA led the ten models. Graph-enhanced Timestral beat binary persistence and trailed count-only Timestral in every test window. [Per-origin metrics](outputs/research_top30_final/metrics_by_origin.csv) · [Paired comparisons](outputs/research_top30_final/paired_comparisons.csv)
+ARIMA led the ten models on average precision. On that metric, graph-enhanced Timestral beat binary persistence and trailed count-only Timestral in all 12 windows. Binary persistence had a higher macro ROC-AUC than graph-enhanced Timestral. [Per-origin metrics](outputs/research_top30_final/metrics_by_origin.csv) · [Paired comparisons](outputs/research_top30_final/paired_comparisons.csv)
 
 ## Quickstart
 
